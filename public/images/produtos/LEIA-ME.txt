@@ -1,0 +1,9 @@
+Adicione aqui as fotos dos produtos:
+- bombons.jpg
+- trufas.jpg
+- barras.jpg
+- kits.jpg
+- pascoa.jpg
+- tabletes.jpg
+
+Resolução recomendada: mínimo 800×600px, formato JPG ou WebP.

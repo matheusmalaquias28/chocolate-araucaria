@@ -1,0 +1,183 @@
+"use client";
+
+import Image from "next/image";
+
+export function Footer() {
+  const ano = new Date().getFullYear();
+
+  return (
+    <footer
+      style={{
+        backgroundColor: "#2A1800",
+        padding: "clamp(4rem, 6vw, 7rem) clamp(1.5rem, 5vw, 6rem) clamp(2rem, 3vw, 3rem)",
+      }}
+    >
+      <div className="footer-grid">
+        {/* ── Brand ─────────────────────────────────────────────────────── */}
+        <div>
+          <Image
+            src="/images/logo-chocolate-araucaria.svg"
+            alt="Chocolate Araucária"
+            width={130}
+            height={52}
+            style={{
+              filter: "brightness(0) invert(1) sepia(0.1)",
+              objectFit: "contain",
+              marginBottom: "1.75rem",
+              display: "block",
+            }}
+          />
+          <p
+            style={{
+              fontFamily: "var(--font-inter, sans-serif)",
+              fontSize: "0.8125rem",
+              fontWeight: 300,
+              color: "rgba(245,240,232,0.4)",
+              lineHeight: 1.7,
+              maxWidth: "32ch",
+            }}
+          >
+            Fábrica artesanal de chocolates em Campos do Jordão, São Paulo.
+            Tradição e qualidade desde 1991.
+          </p>
+        </div>
+
+        {/* ── Lojas ─────────────────────────────────────────────────────── */}
+        <div>
+          <p
+            style={{
+              fontFamily: "var(--font-inter, sans-serif)",
+              fontSize: "0.625rem",
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              color: "#C8A96E",
+              marginBottom: "1.5rem",
+            }}
+          >
+            Nossas Lojas
+          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+            {[
+              { nome: "Loja Araucária",  end: "Rua Djalma Forjaz, 93",    bairro: "Centro — Campos do Jordão" },
+              { nome: "Loja Portal",     end: "Av. Macedo Soares, 510",   bairro: "Abernéssia — Campos do Jordão" },
+            ].map((loja) => (
+              <div key={loja.nome}>
+                <p style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1rem", fontWeight: 400, color: "#F5F0E8", marginBottom: "0.25rem" }}>
+                  {loja.nome}
+                </p>
+                <p style={{ fontFamily: "var(--font-inter, sans-serif)", fontSize: "0.8125rem", fontWeight: 300, color: "rgba(245,240,232,0.4)", lineHeight: 1.6 }}>
+                  {loja.end}<br />{loja.bairro}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ── Links ─────────────────────────────────────────────────────── */}
+        <div>
+          <p
+            style={{
+              fontFamily: "var(--font-inter, sans-serif)",
+              fontSize: "0.625rem",
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              color: "#C8A96E",
+              marginBottom: "1.5rem",
+            }}
+          >
+            Navegação
+          </p>
+          <nav style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
+            {[
+              { label: "Sobre",    href: "#cacau"    },
+              { label: "Fábrica", href: "#fabrica"  },
+              { label: "Produtos", href: "#produtos" },
+              { label: "Lojas",    href: "#cidade"   },
+            ].map(({ label, href }) => (
+              <a
+                key={href}
+                href={href}
+                style={{
+                  fontFamily: "var(--font-inter, sans-serif)",
+                  fontSize: "0.875rem",
+                  fontWeight: 300,
+                  color: "rgba(245,240,232,0.5)",
+                  textDecoration: "none",
+                  transition: "color 0.25s ease",
+                }}
+                onMouseEnter={(e) => ((e.target as HTMLAnchorElement).style.color = "#F5F0E8")}
+                onMouseLeave={(e) => ((e.target as HTMLAnchorElement).style.color = "rgba(245,240,232,0.5)")}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div style={{ marginTop: "2rem" }}>
+            <a
+              href="https://instagram.com/chocolatearaucaria"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontFamily: "var(--font-inter, sans-serif)",
+                fontSize: "0.6875rem",
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#C8A96E",
+                textDecoration: "none",
+              }}
+            >
+              Instagram ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Bottom bar ────────────────────────────────────────────────────── */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "1rem",
+          paddingTop: "clamp(2rem, 4vw, 4rem)",
+          borderTop: "1px solid rgba(200,169,110,0.15)",
+        }}
+      >
+        <p style={{ fontFamily: "var(--font-inter, sans-serif)", fontSize: "0.75rem", fontWeight: 300, color: "rgba(245,240,232,0.25)", letterSpacing: "0.04em" }}>
+          © 1991–{ano} Chocolate Araucária. Todos os direitos reservados.
+        </p>
+        <p style={{ fontFamily: "var(--font-inter, sans-serif)", fontSize: "0.75rem", fontWeight: 300, color: "rgba(245,240,232,0.15)", letterSpacing: "0.04em" }}>
+          Campos do Jordão — SP — Brasil
+        </p>
+        <p style={{ fontFamily: "var(--font-inter, sans-serif)", fontSize: "0.75rem", fontWeight: 300, letterSpacing: "0.04em", color: "rgba(245,240,232,0.25)" }}>
+          Desenvolvido por{" "}
+          <a
+            href="https://energymidia.com.br"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "#e879a0", textDecoration: "none" }}
+          >
+            Energy Mídia
+          </a>
+        </p>
+      </div>
+
+      <style>{`
+        .footer-grid {
+          display: grid;
+          grid-template-columns: 2fr 1fr 1fr;
+          gap: clamp(2rem, 4vw, 5rem);
+          margin-bottom: clamp(2rem, 4vw, 3rem);
+        }
+        @media (max-width: 767px) {
+          .footer-grid {
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+          }
+        }
+      `}</style>
+    </footer>
+  );
+}

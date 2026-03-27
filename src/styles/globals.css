@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   DESIGN TOKENS — Chocolate Araucária
+───────────────────────────────────────────── */
+:root {
+  /* Brand colors */
+  --color-chocolate:      #4A2716;
+  --color-chocolate-mid:  #6B3A28;
+  --color-terracota:      #AC4C3C;
+  --color-terracota-light:#C96E60;
+  --color-verde:          #456C5D;
+  --color-verde-light:    #5E8C7A;
+  --color-cream:          #F5F0E8;
+  --color-cream-dark:     #EDE5D6;
+  --color-snow:           #FAFAF8;
+  --color-dark:           #2A160A;
+  --color-dark-mid:       #3A1F10;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans:  "Inter var", "Inter", system-ui, sans-serif;
+
+  /* Spacing */
+  --section-padding-x: clamp(1.5rem, 5vw, 6rem);
+  --section-padding-y: clamp(5rem, 10vw, 12rem);
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration-fast: 400ms;
+  --duration-medium: 700ms;
+  --duration-slow: 1200ms;
+}
+
+/* ─────────────────────────────────────────────
+   BASE RESET
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-snow);
+  color: var(--color-chocolate);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Prevent scroll during preloader */
+body.is-loading {
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────────
+   TYPOGRAPHY
+───────────────────────────────────────────── */
+.font-serif { font-family: var(--font-serif); }
+.font-sans  { font-family: var(--font-sans); }
+
+/* Display headings */
+.heading-display {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+}
+
+.heading-xl {
+  font-size: clamp(3.5rem, 8vw, 9rem);
+}
+
+.heading-lg {
+  font-size: clamp(2.5rem, 5vw, 6rem);
+}
+
+.heading-md {
+  font-size: clamp(1.8rem, 3vw, 3.5rem);
+}
+
+/* Body text */
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+/* Eyebrow label */
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────────
+   SPLITTING.JS — text animation base
+───────────────────────────────────────────── */
+[data-splitting] .word {
+  overflow: hidden;
+  display: inline-block;
+}
+
+[data-splitting] .char {
+  display: inline-block;
+  transform: translateY(110%);
+  will-change: transform;
+}
+
+/* ─────────────────────────────────────────────
+   SCROLL ANIMATIONS — base states
+   (GSAP will toggle .is-visible)
+───────────────────────────────────────────── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: opacity, transform;
+}
+
+[data-reveal-line] {
+  overflow: hidden;
+}
+
+[data-reveal-line] > * {
+  transform: translateY(100%);
+  will-change: transform;
+}
+
+/* ─────────────────────────────────────────────
+   CURSOR
+───────────────────────────────────────────── */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width var(--duration-fast) var(--ease-out-expo),
+              height var(--duration-fast) var(--ease-out-expo),
+              background var(--duration-fast) ease;
+  mix-blend-mode: multiply;
+  will-change: transform;
+}
+
+.cursor.is-hover {
+  width: 48px;
+  height: 48px;
+  background: var(--color-araucaria);
+}
+
+.cursor.is-click {
+  width: 6px;
+  height: 6px;
+}
+
+/* ─────────────────────────────────────────────
+   LENIS — smooth scroll
+───────────────────────────────────────────── */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────────
+   UTILITY CLASSES
+───────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: var(--section-padding-x);
+  padding-right: var(--section-padding-x);
+}
+
+.section {
+  padding-top: var(--section-padding-y);
+  padding-bottom: var(--section-padding-y);
+}
+
+/* Image fill utility */
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Gold underline accent */
+.underline-gold {
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+
+/* Section divider */
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--color-gold);
+  display: block;
+}
+
+/* ─────────────────────────────────────────────
+   SELECTION
+───────────────────────────────────────────── */
+::selection {
+  background: var(--color-chocolate);
+  color: var(--color-cream);
+}
