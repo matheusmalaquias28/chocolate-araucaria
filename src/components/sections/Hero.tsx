@@ -106,7 +106,7 @@ export function Hero() {
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage: "url('/images/campos-hero.jpg')",
+          backgroundImage: "url('/images/bg-mobile-hero-araucaria.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center top",
         }}
