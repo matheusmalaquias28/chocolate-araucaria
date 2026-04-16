@@ -58,8 +58,8 @@ export function Footer() {
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
             {[
-              { nome: "Loja Araucária",  end: "Rua Djalma Forjaz, 93",    bairro: "Centro — Campos do Jordão" },
-              { nome: "Loja Portal",     end: "Av. Macedo Soares, 510",   bairro: "Abernéssia — Campos do Jordão" },
+              { nome: "Loja Araucária",  end: "Av. Amadeu Carletti Junior, 255",    bairro: "Jaguaribe — Campos do Jordão" },
+              { nome: "Loja Portal",     end: "Ao lado do portal da cidade",   bairro: "Vila Albertina — Campos do Jordão" },
             ].map((loja) => (
               <div key={loja.nome}>
                 <p style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1rem", fontWeight: 400, color: "#F5F0E8", marginBottom: "0.25rem" }}>
