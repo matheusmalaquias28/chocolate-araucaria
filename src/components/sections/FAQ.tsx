@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const FAQS = [
   {
     q: "Qual é o horário de funcionamento das lojas?",
-    a: "Nossas lojas funcionam todos os dias, incluindo feriados, das 9h às 18h. Sexta e sábado, das 9h às 19h. A loja da fábrica na Rua Djalma Forjaz, 93 segue o mesmo horário e permite que você assista à produção através dos vidros.",
+    a: "Nossas lojas funcionam todos os dias, incluindo feriados, das 9h às 18h. Sexta e sábado, das 9h às 19h. A loja da fábrica na Rua Amadeu Carletti Jr, 255 - Vila Jaguaribe - Campos do Jordão - SP, segue o mesmo horário e permite que você assista à produção através dos vidros.",
   },
   {
     q: "Posso visitar a fábrica de chocolate?",
@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     q: "Onde ficam as lojas da Chocolate Araucária?",
-    a: "Temos três lojas: a Loja Araucária (fábrica) na Rua Djalma Forjaz, 93, Centro de Campos do Jordão; a Chocolate Araucária Portal ao lado do Portal de Campos do Jordão; e a Araucária Santo Antônio no Centro de Santo Antônio do Pinhal.",
+    a: "Temos três lojas: a Loja Araucária (fábrica) na Rua Amadeu Carletti Jr - 255, Vila Jaguaribe - Campos do Jordão; a Chocolate Araucária Portal ao lado do Portal de Campos do Jordão; e a Araucária Santo Antônio no Centro de Santo Antônio do Pinhal.",
   },
   {
     q: "Quais tipos de chocolate vocês produzem?",
