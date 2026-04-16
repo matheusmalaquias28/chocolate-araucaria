@@ -1,65 +1,232 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const BLUR_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI6QAAAABJRU5ErkJggg==";
 
 const LOJAS = [
   {
     id: "araucaria",
     nome: "Loja Araucária",
-    endereco: "Rua Djalma Forjaz, 93 — Centro",
-    bairro: "Campos do Jordão, SP",
-    horario: "Todos os dias · 9h às 20h",
-    maps: "https://maps.google.com/?q=Chocolate+Araucária+Campos+do+Jordão",
-    cx: "38%",
-    cy: "44%",
+    endereco: "Rua Djalma Forjaz, 93",
+    bairro: "Centro — Campos do Jordão, SP",
+    instagram: "@chocolatearaucaria",
+    instagramUrl: "https://instagram.com/chocolatearaucaria",
+    maps: "https://share.google/kAwN7khOU5fMXtkFo",
+    img: "/images/sobre/img-fachada-chocolate-araucaria (1).jpg",
   },
   {
     id: "portal",
-    nome: "Loja Portal",
-    endereco: "Av. Macedo Soares, 510 — Abernéssia",
+    nome: "Chocolate Araucária Portal",
+    endereco: "Ao lado do Portal de Campos do Jordão",
     bairro: "Campos do Jordão, SP",
-    horario: "Todos os dias · 9h às 20h",
-    maps: "https://maps.google.com/?q=Chocolate+Araucária+Portal+Campos+do+Jordão",
-    cx: "58%",
-    cy: "56%",
+    instagram: "@chocolatearaucaria",
+    instagramUrl: "https://instagram.com/chocolatearaucaria",
+    maps: "https://share.google/U3mc2NuIWMGhrLo49",
+    img: "/images/chocolate-araucaria-loja-portal.webp",
+  },
+  {
+    id: "monges",
+    nome: "Araucária Santo Antônio",
+    endereco: "Ministro Nelson Hungri",
+    bairro: "Centro de Santo Antonio do Pinhal",
+    instagram: "@chocolatearaucaria",
+    instagramUrl: "https://instagram.com/chocolatearaucaria",
+    maps: "https://share.google/HmNo2U5Ba7lyQBpHG",
+    img: "/images/chocolate-araucaria-santo-antonio.webp",
   },
 ];
 
+function LojaCard({ loja, index }: { loja: typeof LOJAS[0]; index: number }) {
+  const cardRef = useRef<HTMLAnchorElement>(null);
+  const imgRef  = useRef<HTMLDivElement>(null);
+
+  const handleMouseEnter = () => {
+    gsap.to(imgRef.current, { scale: 1.05, duration: 0.6, ease: "power3.out" });
+    gsap.to(cardRef.current, { y: -6, duration: 0.4, ease: "power3.out" });
+  };
+
+  const handleMouseLeave = () => {
+    gsap.to(imgRef.current, { scale: 1, duration: 0.6, ease: "power3.inOut" });
+    gsap.to(cardRef.current, { y: 0, duration: 0.4, ease: "power3.inOut" });
+  };
+
+  return (
+    <a
+      ref={cardRef}
+      href={loja.maps}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Ver ${loja.nome} no Google Maps`}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        display: "block",
+        position: "relative",
+        height: "clamp(380px, 50vw, 520px)",
+        borderRadius: "6px",
+        overflow: "hidden",
+        textDecoration: "none",
+        cursor: "pointer",
+        flexShrink: 0,
+      }}
+    >
+      {/* Imagem de fundo */}
+      <div
+        ref={imgRef}
+        style={{
+          position: "absolute", inset: 0,
+          transformOrigin: "center center",
+        }}
+      >
+        <Image
+          src={loja.img}
+          alt={loja.nome}
+          fill
+          style={{ objectFit: "cover" }}
+          placeholder="blur"
+          blurDataURL={BLUR_URL}
+          sizes="(max-width: 768px) 100vw, 33vw"
+        />
+      </div>
+
+      {/* Overlay gradiente */}
+      <div style={{
+        position: "absolute", inset: 0,
+        background: "linear-gradient(to bottom, rgba(28,15,0,0.08) 30%, rgba(28,15,0,0.82) 100%)",
+        zIndex: 1,
+      }} />
+
+      {/* Ícone maps — canto superior direito */}
+      <div style={{
+        position: "absolute", top: "1.25rem", right: "1.25rem", zIndex: 2,
+        width: 36, height: 36,
+        backgroundColor: "rgba(200,169,110,0.15)",
+        backdropFilter: "blur(8px)",
+        borderRadius: "50%",
+        border: "1px solid rgba(200,169,110,0.3)",
+        display: "flex", alignItems: "center", justifyContent: "center",
+      }}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+      </div>
+
+      {/* Número decorativo */}
+      <span style={{
+        position: "absolute", top: "1.25rem", left: "1.5rem", zIndex: 2,
+        fontFamily: "var(--font-inter, sans-serif)",
+        fontSize: "0.6875rem", letterSpacing: "0.18em",
+        color: "rgba(200,169,110,0.6)",
+        textTransform: "uppercase",
+      }}>
+        0{index + 1}
+      </span>
+
+      {/* Informações — rodapé do card */}
+      <div style={{
+        position: "absolute", bottom: 0, left: 0, right: 0, zIndex: 2,
+        padding: "1.75rem",
+      }}>
+        {/* Nome */}
+        <h3 style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontWeight: 300,
+          fontSize: "clamp(1.5rem, 2.5vw, 2rem)",
+          color: "#F5F0E8",
+          marginBottom: "0.5rem",
+          lineHeight: 1.1,
+        }}>
+          {loja.nome}
+        </h3>
+
+        {/* Endereço */}
+        <p style={{
+          fontFamily: "var(--font-inter, sans-serif)",
+          fontWeight: 300,
+          fontSize: "0.8125rem",
+          color: "rgba(245,240,232,0.65)",
+          lineHeight: 1.6,
+          marginBottom: "1rem",
+        }}>
+          {loja.endereco}<br />{loja.bairro}
+        </p>
+
+        {/* Divisor */}
+        <div style={{
+          height: "1px",
+          backgroundColor: "rgba(200,169,110,0.2)",
+          marginBottom: "0.875rem",
+        }} />
+
+        {/* Instagram */}
+        <a
+          href={loja.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            fontFamily: "var(--font-inter, sans-serif)",
+            fontSize: "0.6875rem",
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            color: "#C8A96E",
+            textDecoration: "none",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "0.4rem",
+          }}
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+          {loja.instagram}
+        </a>
+      </div>
+    </a>
+  );
+}
+
 export function Cidade() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const headerRef  = useRef<HTMLDivElement>(null);
+  const cardsRef   = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
+    const header  = headerRef.current;
+    const cards   = cardsRef.current;
+    if (!section || !header || !cards) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        section.querySelectorAll("[data-reveal]"),
+      gsap.fromTo(header,
         { opacity: 0, y: 40 },
         {
-          opacity: 1,
-          y: 0,
-          duration: 1.0,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 75%",
-            once: true,
-          },
+          opacity: 1, y: 0, duration: 1.0, ease: "power3.out",
+          scrollTrigger: { trigger: section, start: "top 75%", once: true },
+        }
+      );
+
+      gsap.fromTo(cards.querySelectorAll("a"),
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "power3.out",
+          scrollTrigger: { trigger: section, start: "top 65%", once: true },
         }
       );
     }, section);
 
     return () => ctx.revert();
   }, []);
-
-  const activeLoja = LOJAS.find((l) => l.id === activeId);
 
   return (
     <section
@@ -68,287 +235,51 @@ export function Cidade() {
       style={{
         backgroundColor: "#EDE5D6",
         padding: "clamp(5rem, 10vw, 12rem) clamp(1.5rem, 5vw, 6rem)",
-        position: "relative",
-        overflow: "hidden",
       }}
     >
       {/* Header */}
-      <div style={{ marginBottom: "clamp(3rem, 5vw, 5rem)" }} data-reveal>
-        <span
-          style={{
-            fontFamily: "var(--font-inter, sans-serif)",
-            fontSize: "0.6875rem",
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            color: "#C8A96E",
-            display: "block",
-            marginBottom: "1.25rem",
-          }}
-        >
+      <div ref={headerRef} style={{ marginBottom: "clamp(3rem, 5vw, 5rem)", opacity: 0 }}>
+        <span style={{
+          fontFamily: "var(--font-inter, sans-serif)",
+          fontSize: "0.6875rem", letterSpacing: "0.18em",
+          textTransform: "uppercase", color: "#C8A96E",
+          display: "block", marginBottom: "1.25rem",
+        }}>
           05 — A Cidade
         </span>
-        <h2
-          style={{
-            fontFamily: "'Cormorant Garamond', Georgia, serif",
-            fontWeight: 300,
-            fontSize: "clamp(2.5rem, 5vw, 5.5rem)",
-            lineHeight: 1.0,
-            color: "#3D1C02",
-            maxWidth: "20ch",
-          }}
-        >
+        <h2 style={{
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontWeight: 300,
+          fontSize: "clamp(2.5rem, 5vw, 5.5rem)",
+          lineHeight: 1.0, color: "#3D1C02", maxWidth: "20ch",
+        }}>
           Campos do Jordão combina com chocolate.
         </h2>
       </div>
 
-      {/* Layout: SVG map + cards */}
+      {/* Cards */}
       <div
+        ref={cardsRef}
+        className="cidade-cards"
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "clamp(2rem, 4vw, 5rem)",
-          alignItems: "center",
+          gridTemplateColumns: "repeat(3, 1fr)",
+          gap: "clamp(1rem, 2vw, 1.5rem)",
         }}
       >
-        {/* Illustrated map */}
-        <div data-reveal style={{ position: "relative" }}>
-          <CamposMap
-            activeId={activeId}
-            onPin={(id) => setActiveId((prev) => (prev === id ? null : id))}
-          />
-        </div>
-
-        {/* Store cards */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "1.5rem",
-          }}
-          data-reveal
-        >
-          {LOJAS.map((loja) => (
-            <LojaCard
-              key={loja.id}
-              loja={loja}
-              isActive={activeId === loja.id}
-              onSelect={() => setActiveId((prev) => (prev === loja.id ? null : loja.id))}
-            />
-          ))}
-
-          <p
-            style={{
-              fontFamily: "'Cormorant Garamond', Georgia, serif",
-              fontStyle: "italic",
-              fontWeight: 300,
-              fontSize: "clamp(1.1rem, 2vw, 1.4rem)",
-              color: "#6B3310",
-              lineHeight: 1.6,
-              marginTop: "1rem",
-              paddingTop: "1.5rem",
-              borderTop: "1px solid rgba(61,28,2,0.12)",
-            }}
-          >
-            "Visite a Suíça Brasileira. E traga chocolate na bagagem."
-          </p>
-        </div>
+        {LOJAS.map((loja, i) => (
+          <LojaCard key={loja.id} loja={loja} index={i} />
+        ))}
       </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          .cidade-cards { grid-template-columns: 1fr !important; }
+        }
+        @media (min-width: 901px) and (max-width: 1100px) {
+          .cidade-cards { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+      `}</style>
     </section>
-  );
-}
-
-/* ── Illustrated SVG map of Campos do Jordão ── */
-function CamposMap({
-  activeId,
-  onPin,
-}: {
-  activeId: string | null;
-  onPin: (id: string) => void;
-}) {
-  return (
-    <svg
-      viewBox="0 0 500 380"
-      style={{ width: "100%", display: "block" }}
-      aria-label="Mapa ilustrado de Campos do Jordão"
-    >
-      {/* Mountains background */}
-      <polygon points="0,200 80,90 160,150 240,60 320,120 400,70 500,130 500,380 0,380" fill="#2D4A22" opacity="0.15" />
-      <polygon points="0,240 100,140 200,190 300,100 420,160 500,120 500,380 0,380" fill="#2D4A22" opacity="0.12" />
-
-      {/* Ground */}
-      <rect x="0" y="270" width="500" height="110" fill="#C8A96E" opacity="0.1" />
-
-      {/* Roads */}
-      <path d="M50,300 Q150,260 250,270 Q350,280 450,260" stroke="#3D1C02" strokeWidth="2" fill="none" opacity="0.2" />
-      <path d="M150,380 Q160,300 180,270 Q200,240 220,200" stroke="#3D1C02" strokeWidth="1.5" fill="none" opacity="0.15" />
-      <path d="M300,380 Q310,310 330,280 Q350,250 370,220" stroke="#3D1C02" strokeWidth="1.5" fill="none" opacity="0.15" />
-
-      {/* River */}
-      <path d="M0,310 Q60,300 120,315 Q180,330 250,315 Q310,300 380,320 Q430,330 500,310" stroke="#6B9EC8" strokeWidth="3" fill="none" opacity="0.35" strokeLinecap="round" />
-
-      {/* Araucária trees (decorative) */}
-      {[60, 130, 380, 440].map((x, i) => (
-        <g key={i} transform={`translate(${x}, ${180 + (i % 2) * 20})`} opacity="0.5">
-          <polygon points="0,-30 -10,0 10,0" fill="#2D4A22" />
-          <polygon points="0,-50 -14,-20 14,-20" fill="#2D4A22" />
-          <polygon points="0,-68 -8,-44 8,-44" fill="#2D4A22" />
-          <rect x="-2" y="0" width="4" height="12" fill="#3D1C02" opacity="0.6" />
-        </g>
-      ))}
-
-      {/* City label */}
-      <text x="250" y="190" textAnchor="middle" fontFamily="Georgia, serif" fontSize="11" fill="#3D1C02" opacity="0.45" letterSpacing="3">
-        CAMPOS DO JORDÃO
-      </text>
-
-      {/* Pin markers */}
-      {LOJAS.map((loja) => (
-        <g
-          key={loja.id}
-          onClick={() => onPin(loja.id)}
-          style={{ cursor: "pointer" }}
-          transform={`translate(${parseFloat(loja.cx) * 5}, ${parseFloat(loja.cy) * 3.8})`}
-        >
-          {/* Pulse ring */}
-          <circle
-            r="18"
-            fill="none"
-            stroke="#C8A96E"
-            strokeWidth="1"
-            opacity={activeId === loja.id ? 0.6 : 0.2}
-          />
-          {/* Pin dot */}
-          <circle
-            r="7"
-            fill={activeId === loja.id ? "#C8A96E" : "#3D1C02"}
-            stroke="#F5F0E8"
-            strokeWidth="2"
-          />
-          {/* Label */}
-          <text
-            y="-18"
-            textAnchor="middle"
-            fontFamily="var(--font-inter, sans-serif)"
-            fontSize="9"
-            fill="#3D1C02"
-            fontWeight="500"
-            letterSpacing="1"
-          >
-            {loja.nome.replace("Loja ", "")}
-          </text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-/* ── Store card ── */
-function LojaCard({
-  loja,
-  isActive,
-  onSelect,
-}: {
-  loja: (typeof LOJAS)[0];
-  isActive: boolean;
-  onSelect: () => void;
-}) {
-  return (
-    <div
-      onClick={onSelect}
-      style={{
-        padding: "1.5rem 2rem",
-        border: `1px solid ${isActive ? "#C8A96E" : "rgba(61,28,2,0.12)"}`,
-        backgroundColor: isActive ? "rgba(200,169,110,0.08)" : "transparent",
-        cursor: "pointer",
-        transition: "all 0.3s ease",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "flex-start",
-          justifyContent: "space-between",
-          marginBottom: "0.75rem",
-        }}
-      >
-        <h3
-          style={{
-            fontFamily: "'Cormorant Garamond', Georgia, serif",
-            fontWeight: 400,
-            fontSize: "clamp(1.2rem, 2vw, 1.5rem)",
-            color: "#3D1C02",
-          }}
-        >
-          {loja.nome}
-        </h3>
-        <span
-          style={{
-            fontFamily: "var(--font-inter, sans-serif)",
-            fontSize: "0.625rem",
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "#C8A96E",
-            marginTop: "0.25rem",
-          }}
-        >
-          {isActive ? "—" : "+"}
-        </span>
-      </div>
-
-      {isActive && (
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "0.4rem",
-            paddingTop: "0.75rem",
-          }}
-        >
-          <p
-            style={{
-              fontFamily: "var(--font-inter, sans-serif)",
-              fontSize: "0.875rem",
-              color: "#6B3310",
-              lineHeight: 1.5,
-              fontWeight: 300,
-            }}
-          >
-            {loja.endereco}
-            <br />
-            {loja.bairro}
-          </p>
-          <p
-            style={{
-              fontFamily: "var(--font-inter, sans-serif)",
-              fontSize: "0.8125rem",
-              color: "rgba(61,28,2,0.5)",
-              fontWeight: 300,
-            }}
-          >
-            {loja.horario}
-          </p>
-          <a
-            href={loja.maps}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              fontFamily: "var(--font-inter, sans-serif)",
-              fontSize: "0.6875rem",
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "#C8A96E",
-              textDecoration: "none",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.4rem",
-              marginTop: "0.5rem",
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            Como chegar ↗
-          </a>
-        </div>
-      )}
-    </div>
   );
 }

@@ -6,69 +6,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// ── Drip geometry ────────────────────────────────────────────────────────────
-const BASELINE = 28; // espessura da calda no topo (px dentro do viewBox)
 const FILL_COLOR = "#231400";
 
-// Ondas contínuas: cada drip ocupa exatamente 160px, cobrindo os 1440px sem lacunas.
-// cx ± 80 = l/r de cada segmento → sem segmentos planos entre ondas.
-const DRIPS = [
-  { cx: 80,   w: 160, h: 45 },
-  { cx: 240,  w: 160, h: 30 },
-  { cx: 400,  w: 160, h: 58 },
-  { cx: 560,  w: 160, h: 34 },
-  { cx: 720,  w: 160, h: 52 },
-  { cx: 880,  w: 160, h: 27 },
-  { cx: 1040, w: 160, h: 48 },
-  { cx: 1200, w: 160, h: 38 },
-  { cx: 1360, w: 160, h: 42 },
-];
-
-// Constrói path de onda contínua e suave.
-// Tangente horizontal em todos os pontos de junção (baseline e pontas),
-// garantindo continuidade C¹ ao longo de toda a borda.
-function buildDripPath(): string {
-  const BL = BASELINE;
-  let d = `M0,0 L1440,0 L1440,${BL}`;
-
-  const sorted = [...DRIPS].sort((a, b) => b.cx - a.cx);
-
-  for (const { cx, w, h } of sorted) {
-    const l = cx - w / 2;
-    const r = cx + w / 2;
-    const tip = BL + h;
-    const hw = w * 0.32; // extensão horizontal dos pontos de controle
-
-    // Descida: tangente horizontal em (r, BL) e em (cx, tip)
-    d += ` C${r - hw},${BL} ${cx + hw},${tip} ${cx},${tip}`;
-    // Subida: tangente horizontal em (cx, tip) e em (l, BL)
-    d += ` C${cx - hw},${tip} ${l + hw},${BL} ${l},${BL}`;
-  }
-
-  d += ` L0,${BL} Z`;
-  return d;
-}
-
-const DRIP_PATH = buildDripPath();
-const SVG_HEIGHT = BASELINE + 58 + 18; // baseline + maior onda (58px) + margem
-
-// ── Componente ────────────────────────────────────────────────────────────────
 export function Fabrica() {
   const sectionRef  = useRef<HTMLElement>(null);
-  const fillRef     = useRef<HTMLDivElement>(null);
-  const dripsRef    = useRef<SVGSVGElement>(null);
+  const wrapRef     = useRef<HTMLDivElement>(null); // GSAP controla scale aqui
   const contentRef  = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
-    const fill    = fillRef.current;
-    const drips   = dripsRef.current;
+    const wrap    = wrapRef.current;
     const content = contentRef.current;
-    if (!section || !fill || !drips || !content) return;
+    if (!section || !wrap || !content) return;
 
     // Estado inicial
-    gsap.set(fill,    { height: "0px" });
-    gsap.set(drips,   { top: 0 });
+    gsap.set(wrap,    { scale: 0.07, transformOrigin: "center center" });
     gsap.set(content, { opacity: 0, y: 28 });
 
     const ctx = gsap.context(() => {
@@ -76,18 +28,19 @@ export function Fabrica() {
         trigger: section,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.5,
+        scrub: 1,
         onUpdate: (self) => {
           const p = self.progress;
 
-          // Calda cresce de 0 → 100vh
-          const vh = window.innerHeight;
-          const fillPx = Math.min(p * vh * 1.08, vh);
-          gsap.set(fill,  { height: fillPx });
-          gsap.set(drips, { top: fillPx });   // pingos seguem a borda
+          // Scale 0.07 → 1 nos primeiros 78% do scroll (easeInOutQuad)
+          const blobP = Math.min(p / 0.78, 1);
+          const eased = blobP < 0.5
+            ? 2 * blobP * blobP
+            : 1 - Math.pow(-2 * blobP + 2, 2) / 2;
+          gsap.set(wrap, { scale: 0.07 + eased * 0.93 });
 
-          // Conteúdo surge depois de 80% do preenchimento
-          const cp = Math.max(0, Math.min(1, (p - 0.80) / 0.20));
+          // Conteúdo aparece após 82%
+          const cp = Math.max(0, Math.min(1, (p - 0.82) / 0.18));
           gsap.set(content, { opacity: cp, y: 28 * (1 - cp) });
         },
       });
@@ -97,62 +50,61 @@ export function Fabrica() {
   }, []);
 
   return (
-    // 200vh → rápido: ~100vh de scroll para encher a tela
     <section
       ref={sectionRef}
       id="fabrica"
-      style={{ height: "200vh" }}
+      style={{ height: "260vh" }}
     >
       <div
         style={{
           position: "sticky",
           top: 0,
           height: "100vh",
-          backgroundColor: "#ffffff",
+          backgroundColor: "#F5F0E8",
           overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
         }}
       >
-        {/* ── Calda que preenche a tela ─────────────────────────────────── */}
+        {/*
+          Dois divs separados para evitar conflito transform:
+          - wrapRef  → GSAP anima scale (nenhuma CSS animation aqui)
+          - blob     → CSS animation anima border-radius + rotate (nenhum GSAP aqui)
+        */}
         <div
-          ref={fillRef}
-          style={{
-            position: "absolute",
-            top: 0, left: 0, right: 0,
-            backgroundColor: FILL_COLOR,
-          }}
-        />
-
-        {/* ── SVG dos pingos (segue a borda inferior da calda) ─────────── */}
-        <svg
-          ref={dripsRef}
-          viewBox={`0 0 1440 ${SVG_HEIGHT}`}
-          preserveAspectRatio="none"
+          ref={wrapRef}
           aria-hidden="true"
           style={{
             position: "absolute",
-            left: 0,
-            width: "100%",
-            height: `${SVG_HEIGHT}px`,
-            display: "block",
-            pointerEvents: "none",
+            width:  "120vmax",
+            height: "120vmax",
+            transformOrigin: "center center",
           }}
         >
-          <path fill={FILL_COLOR} d={DRIP_PATH} />
-        </svg>
+          <div
+            className="choco-blob"
+            style={{
+              width: "100%",
+              height: "100%",
+              backgroundColor: FILL_COLOR,
+              transformOrigin: "center center",
+            }}
+          />
+        </div>
 
-        {/* ── Conteúdo da Fábrica (aparece quando a calda preenche) ─────── */}
+        {/* Conteúdo */}
         <div
           ref={contentRef}
           style={{
-            position: "absolute",
-            inset: 0,
+            position: "relative",
+            zIndex: 2,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
             textAlign: "center",
             padding: "0 clamp(1.5rem, 5vw, 6rem)",
-            zIndex: 2,
           }}
         >
           <span
@@ -196,6 +148,41 @@ export function Fabrica() {
           </p>
         </div>
       </div>
+
+      <style>{`
+        /*
+          Dois loops simultâneos no mesmo elemento (sem conflito porque
+          border-radius e rotate são propriedades/sub-propriedades independentes):
+          - choco-morph: deforma a forma organicamente (4s, muito assimétrico)
+          - choco-spin:  rotação lenta que amplifica a sensação de fluidez (22s)
+        */
+        .choco-blob {
+          animation:
+            choco-morph 4.5s ease-in-out infinite,
+            choco-spin  22s linear infinite;
+          will-change: border-radius, transform;
+        }
+
+        @keyframes choco-morph {
+          0%   { border-radius: 66% 34% 58% 42% / 42% 58% 44% 56%; }
+          12%  { border-radius: 44% 56% 38% 62% / 60% 40% 62% 38%; }
+          25%  { border-radius: 58% 42% 66% 34% / 38% 62% 40% 60%; }
+          37%  { border-radius: 40% 60% 52% 48% / 64% 36% 56% 44%; }
+          50%  { border-radius: 62% 38% 44% 56% / 46% 54% 58% 42%; }
+          62%  { border-radius: 48% 52% 64% 36% / 56% 44% 38% 62%; }
+          75%  { border-radius: 68% 32% 52% 48% / 40% 60% 62% 38%; }
+          87%  { border-radius: 38% 62% 60% 40% / 58% 42% 46% 54%; }
+          100% { border-radius: 66% 34% 58% 42% / 42% 58% 44% 56%; }
+        }
+
+        @keyframes choco-spin {
+          from { transform: rotate(0deg); }
+          to   { transform: rotate(360deg); }
+        }
+
+        /* Garante que o frame inicial também seja arredondado */
+        .choco-blob { border-radius: 66% 34% 58% 42% / 42% 58% 44% 56%; }
+      `}</style>
     </section>
   );
 }

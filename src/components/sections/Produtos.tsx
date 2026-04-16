@@ -1,18 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORIAS = [
-  { id: 1, nome: "Sorvetes", descricao: "Recheios exclusivos", img: "/images/produtos/sorvetes.jpg", size: "large" },
+  { id: 1, nome: "Geléias", descricao: "Variedades especiais", img: "/images/produtos/geleia-dos-monges-araucaria.jpg", size: "large" },
   { id: 2, nome: "Bombons", descricao: "Diversos Recheios", img: "/images/produtos/bombons.jpg", size: "medium" },
   { id: 3, nome: "Barras", descricao: "Chocolate puro", img: "/images/produtos/barras.jpg", size: "medium" },
   { id: 4, nome: "Kits Presente", descricao: "Para quem você ama", img: "/images/produtos/kits.jpg", size: "large" },
-  { id: 5, nome: "Ovos de Páscoa", descricao: "Tradição artesanal", img: "/images/produtos/pascoa.jpg", size: "medium" },
-  { id: 6, nome: "Tabletes", descricao: "Variedades especiais", img: "/images/produtos/tabletes.jpg", size: "large" },
+  { id: 5, nome: "Ovos de Páscoa", descricao: "Tradição artesanal", img: "/images/produtos/ovo-de-pascoa-araucaria.jpg", size: "medium" },
+  { id: 6, nome: "Sorvetes", descricao: "Sabores Eclusivos", img: "/images/produtos/sorvetes.jpg", size: "large" },
 ];
 
 export function Produtos() {
@@ -146,24 +146,69 @@ function ProdutoCard({
   const gridColumn = isLarge ? "span 2" : "span 1";
   const aspectRatio = isLarge ? "16/9" : cat.size === "medium" ? "4/5" : "1/1";
 
-  const onEnter = () => {
+  const onEnter = useCallback(() => {
     if (!overlayRef.current || !textRef.current) return;
     gsap.to(overlayRef.current, { opacity: 1, duration: 0.4, ease: "power2.out" });
     gsap.to(textRef.current, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" });
-  };
+  }, []);
 
-  const onLeave = () => {
+  const onLeave = useCallback(() => {
     if (!overlayRef.current || !textRef.current) return;
     gsap.to(overlayRef.current, { opacity: 0, duration: 0.35, ease: "power2.in" });
     gsap.to(textRef.current, { y: 12, opacity: 0, duration: 0.35, ease: "power2.in" });
-  };
+  }, []);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const mq = window.matchMedia("(max-width: 768px)");
+    let io: IntersectionObserver | null = null;
+
+    const handleMouseEnter = () => onEnter();
+    const handleMouseLeave = () => onLeave();
+
+    const apply = () => {
+      card.removeEventListener("mouseenter", handleMouseEnter);
+      card.removeEventListener("mouseleave", handleMouseLeave);
+      io?.disconnect();
+      io = null;
+
+      if (mq.matches) {
+        io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) onEnter();
+              else onLeave();
+            });
+          },
+          {
+            root: null,
+            rootMargin: "-42% 0px -42% 0px",
+            threshold: 0,
+          }
+        );
+        io.observe(card);
+      } else {
+        card.addEventListener("mouseenter", handleMouseEnter);
+        card.addEventListener("mouseleave", handleMouseLeave);
+      }
+    };
+
+    apply();
+    mq.addEventListener("change", apply);
+    return () => {
+      mq.removeEventListener("change", apply);
+      card.removeEventListener("mouseenter", handleMouseEnter);
+      card.removeEventListener("mouseleave", handleMouseLeave);
+      io?.disconnect();
+    };
+  }, [onEnter, onLeave]);
 
   return (
     <div
       ref={cardRef}
       className={`produto-card ${isLarge ? "produto-card-large" : "produto-card-medium"}`}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
       style={{
         gridColumn,
         aspectRatio,

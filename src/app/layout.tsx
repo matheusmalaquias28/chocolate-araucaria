@@ -47,15 +47,33 @@ export const metadata: Metadata = {
     siteName: "Chocolate Araucária",
     title: "Chocolate Araucária — Desde 1991, Campos do Jordão",
     description:
-      "Fábrica artesanal de chocolate em Campos do Jordão desde 1991.",
+      "Fábrica artesanal de chocolate em Campos do Jordão desde 1991. Visite nossa fábrica, prove nossos chocolates e leve a Suíça Brasileira com você.",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "https://chocolatearaucaria.com.br/images/bg-desktop-araucaria.jpg",
         width: 1200,
         height: 630,
-        alt: "Chocolate Araucária",
+        alt: "Chocolate Araucária — Fábrica artesanal em Campos do Jordão desde 1991",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Chocolate Araucária — Desde 1991, Campos do Jordão",
+    description:
+      "Fábrica artesanal de chocolate em Campos do Jordão desde 1991. Visite nossa fábrica, prove nossos chocolates e leve a Suíça Brasileira com você.",
+    images: [
+      "https://chocolatearaucaria.com.br/images/bg-desktop-araucaria.jpg",
+    ],
+  },
+  icons: {
+    icon: [
+      { url: "/images/favicon.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/images/favicon.png", type: "image/png" },
+    ],
+    shortcut: "/images/favicon.png",
   },
   robots: {
     index: true,
@@ -67,6 +85,53 @@ export const viewport: Viewport = {
   themeColor: "#4A2716",
   width: "device-width",
   initialScale: 1,
+};
+
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["LocalBusiness", "FoodEstablishment"],
+      "@id": "https://chocolatearaucaria.com.br/#organization",
+      "name": "Chocolate Araucária",
+      "description":
+        "Fábrica artesanal de chocolate em Campos do Jordão desde 1991. Produzimos chocolates artesanais com cacau de alta qualidade na Suíça Brasileira.",
+      "foundingDate": "1991",
+      "url": "https://chocolatearaucaria.com.br",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://chocolatearaucaria.com.br/images/logo-chocolate-araucaria.svg",
+      },
+      "image": "https://chocolatearaucaria.com.br/images/bg-desktop-araucaria.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Djalma Forjaz, 93",
+        "addressLocality": "Campos do Jordão",
+        "addressRegion": "SP",
+        "postalCode": "12460-000",
+        "addressCountry": "BR",
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -22.7394,
+        "longitude": -45.5916,
+      },
+      "servesCuisine": "Chocolate artesanal",
+      "priceRange": "$$",
+      "openingHours": "Mo-Su 09:00-20:00",
+      "sameAs": [
+        "https://instagram.com/chocolatearaucaria",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://chocolatearaucaria.com.br/#website",
+      "url": "https://chocolatearaucaria.com.br",
+      "name": "Chocolate Araucária",
+      "publisher": { "@id": "https://chocolatearaucaria.com.br/#organization" },
+      "inLanguage": "pt-BR",
+    },
+  ],
 };
 
 /* ── Layout ── */
@@ -81,6 +146,12 @@ export default function RootLayout({
       className={`${inter.variable} ${cormorant.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
+        />
+      </head>
       <body>
         <SmoothScrollProvider>
           <CustomCursor />

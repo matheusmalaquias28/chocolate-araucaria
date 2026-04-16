@@ -89,13 +89,14 @@ export function Footer() {
           </p>
           <nav style={{ display: "flex", flexDirection: "column", gap: "0.875rem" }}>
             {[
-              { label: "Sobre",    href: "#cacau"    },
-              { label: "Fábrica", href: "#fabrica"  },
+              { label: "Sobre", href: "/sobre" },
+              { label: "Fábrica", href: "/sobre#fabrica" },
               { label: "Produtos", href: "#produtos" },
-              { label: "Lojas",    href: "#cidade"   },
+              { label: "Lojas", href: "#cidade" },
+              { label: "História do Cacau", href: "/historia" },
             ].map(({ label, href }) => (
               <a
-                key={href}
+                key={`${label}-${href}`}
                 href={href}
                 style={{
                   fontFamily: "var(--font-inter, sans-serif)",
@@ -131,6 +132,25 @@ export function Footer() {
             </a>
           </div>
         </div>
+      </div>
+
+      <div className="footer-seals">
+        {[
+          "/images/sobre/Group.svg",
+          "/images/sobre/Group-1.svg",
+          "/images/sobre/Group-2.svg",
+          "/images/sobre/Group-3.svg",
+        ].map((sealSrc) => (
+          <div key={sealSrc} style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Image
+              src={sealSrc}
+              alt="Selo institucional Chocolate Araucária"
+              width={140}
+              height={56}
+              style={{ width: "auto", height: "auto", maxWidth: "100%", opacity: 0.9 }}
+            />
+          </div>
+        ))}
       </div>
 
       {/* ── Bottom bar ────────────────────────────────────────────────────── */}
@@ -171,10 +191,22 @@ export function Footer() {
           gap: clamp(2rem, 4vw, 5rem);
           margin-bottom: clamp(2rem, 4vw, 3rem);
         }
+        .footer-seals {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: clamp(1rem, 2.5vw, 2rem);
+          align-items: center;
+          margin-bottom: clamp(2rem, 4vw, 3rem);
+          padding-top: clamp(1.25rem, 2vw, 2rem);
+          border-top: 1px solid rgba(200,169,110,0.15);
+        }
         @media (max-width: 767px) {
           .footer-grid {
             grid-template-columns: 1fr;
             gap: 2.5rem;
+          }
+          .footer-seals {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
           }
         }
       `}</style>
