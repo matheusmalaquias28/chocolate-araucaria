@@ -155,7 +155,7 @@ export function Cacau() {
             }}
             className="cacau-p"
           >
-            Das matérias-primas selecionadas às barras, trufas e bombons.”. Cada etapa do processo acontece aqui, em Campos
+            Das matérias-primas selecionadas às barras, trufas e bombons. Cada etapa do processo acontece aqui, em Campos
             do Jordão, com dedicação artesanal e maquinário moderno que respeita
             a essência do cacau.
           </p>
