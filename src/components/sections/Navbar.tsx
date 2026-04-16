@@ -129,6 +129,7 @@ export function Navbar() {
   const logoBgRef      = useRef<HTMLDivElement>(null);
   const logoImgRef     = useRef<HTMLImageElement>(null);
   const logoScaleRef   = useRef<HTMLDivElement>(null);
+  const logoColRef     = useRef<HTMLDivElement>(null);
   const fullMenuRef    = useRef<HTMLDivElement>(null);
   const menuContentRef = useRef<HTMLDivElement>(null);
   const menuBtnRef     = useRef<HTMLButtonElement>(null);
@@ -199,6 +200,9 @@ export function Navbar() {
       gsap.to(b1, { rotate: 45,  y: 3,  width: 20, duration: 0.35, ease: "power3.out" });
       gsap.to(b2, { rotate: -45, y: -3, width: 20, duration: 0.35, ease: "power3.out" });
 
+      // Logo some
+      gsap.to(logoColRef.current, { opacity: 0, duration: 0.2, ease: "power2.out" });
+
       // Open overlay
       gsap.set(fullMenu, { display: "flex", pointerEvents: "auto" });
       gsap.fromTo(fullMenu,
@@ -221,6 +225,9 @@ export function Navbar() {
       gsap.to([b1, b2], { backgroundColor: "#1C0F00", duration: 0.3 });
       gsap.to(b1, { rotate: 0, y: 0, width: 20, duration: 0.35, ease: "power3.inOut" });
       gsap.to(b2, { rotate: 0, y: 0, width: 14, duration: 0.35, ease: "power3.inOut" });
+
+      // Logo volta
+      gsap.to(logoColRef.current, { opacity: 1, duration: 0.3, delay: 0.2, ease: "power2.out" });
 
       // Close overlay
       gsap.to(fullMenu, {
@@ -281,7 +288,7 @@ export function Navbar() {
         <div />
 
         {/* Col 2 — logo com pill por trás */}
-        <div style={{
+        <div ref={logoColRef} style={{
           position: "relative",
           display: "flex", alignItems: "center", justifyContent: "center",
           alignSelf: "stretch",

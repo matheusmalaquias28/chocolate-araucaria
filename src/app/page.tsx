@@ -81,8 +81,8 @@ export default function Home() {
         <ChocolateReveal />
         <Produtos />
         <Cidade />
-        <Manifesto />
         <FAQ />
+        <Manifesto />
       </main>
       <Footer />
     </>
