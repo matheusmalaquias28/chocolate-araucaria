@@ -385,7 +385,7 @@ export function Navbar() {
         }}
         style={{
           position: "fixed", inset: 0,
-          zIndex: 300,
+          zIndex: 500,
           background: "linear-gradient(135deg, #1c0f00 0%, #2d1a06 60%, #1a0c00 100%)",
           display: "none", pointerEvents: "none",
           flexDirection: "column",
