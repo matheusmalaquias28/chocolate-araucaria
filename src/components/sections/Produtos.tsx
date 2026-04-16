@@ -7,9 +7,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const CATEGORIAS = [
-  { id: 1, nome: "Geléias", descricao: "Variedades especiais", img: "/images/produtos/geleia-dos-monges-araucaria.jpg", size: "large" },
+  { id: 1, nome: "Barras", descricao: "Chocolate puro", img: "/images/produtos/barras.jpg", size: "large" },
   { id: 2, nome: "Bombons", descricao: "Diversos Recheios", img: "/images/produtos/bombons.jpg", size: "medium" },
-  { id: 3, nome: "Barras", descricao: "Chocolate puro", img: "/images/produtos/barras.jpg", size: "medium" },
+  { id: 3, nome: "Geléias", descricao: "Variedades especiais", img: "/images/produtos/geleia-dos-monges-araucaria.jpg", size: "medium" },
   { id: 4, nome: "Kits Presente", descricao: "Para quem você ama", img: "/images/produtos/kits.jpg", size: "large" },
   { id: 5, nome: "Ovos de Páscoa", descricao: "Tradição artesanal", img: "/images/produtos/ovo-de-pascoa-araucaria.jpg", size: "medium" },
   { id: 6, nome: "Sorvetes", descricao: "Sabores Eclusivos", img: "/images/produtos/sorvetes.jpg", size: "large" },

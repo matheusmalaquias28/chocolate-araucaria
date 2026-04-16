@@ -58,15 +58,31 @@ export function Footer() {
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
             {[
-              { nome: "Loja Araucária",  end: "Av. Amadeu Carletti Junior, 255",    bairro: "Jaguaribe — Campos do Jordão" },
-              { nome: "Loja Portal",     end: "Ao lado do portal da cidade",   bairro: "Vila Albertina — Campos do Jordão" },
+              {
+                nome: "LOJA DE FÁBRICA E MUSEU",
+                end: "Rua Amadeu Carletti Jr., 255",
+                bairro: "Vila Jaguaribe",
+                cidade: "Campos do Jordão - SP",
+              },
+              {
+                nome: "LOJA DO PORTAL",
+                end: "Rua Santa Tereza, 95",
+                bairro: "Vila Isabela",
+                cidade: "Campos do Jordão - SP",
+              },
+              {
+                nome: "LOJA DE SANTO A. DO PINHAL",
+                end: "Av. Ministro Nelson Hungria, 475 - Centro",
+                bairro: "Santo Antônio do Pinhal - SP",
+                cidade: "",
+              },
             ].map((loja) => (
               <div key={loja.nome}>
                 <p style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "1rem", fontWeight: 400, color: "#F5F0E8", marginBottom: "0.25rem" }}>
                   {loja.nome}
                 </p>
                 <p style={{ fontFamily: "var(--font-inter, sans-serif)", fontSize: "0.8125rem", fontWeight: 300, color: "rgba(245,240,232,0.4)", lineHeight: 1.6 }}>
-                  {loja.end}<br />{loja.bairro}
+                  {loja.end}<br />{loja.bairro}{loja.cidade ? <><br />{loja.cidade}</> : null}
                 </p>
               </div>
             ))}
@@ -141,13 +157,13 @@ export function Footer() {
           "/images/sobre/Group-2.svg",
           "/images/sobre/Group-3.svg",
         ].map((sealSrc) => (
-          <div key={sealSrc} style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div key={sealSrc} className="footer-seal-item">
             <Image
               src={sealSrc}
               alt="Selo institucional Chocolate Araucária"
               width={140}
               height={56}
-              style={{ width: "auto", height: "auto", maxWidth: "100%", opacity: 0.9 }}
+              style={{ width: "100%", height: "auto", maxWidth: "170px", opacity: 0.9 }}
             />
           </div>
         ))}
@@ -187,26 +203,29 @@ export function Footer() {
       <style>{`
         .footer-grid {
           display: grid;
-          grid-template-columns: 2fr 1fr 1fr;
+          grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
           gap: clamp(2rem, 4vw, 5rem);
           margin-bottom: clamp(2rem, 4vw, 3rem);
         }
         .footer-seals {
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
           gap: clamp(1rem, 2.5vw, 2rem);
           align-items: center;
           margin-bottom: clamp(2rem, 4vw, 3rem);
           padding-top: clamp(1.25rem, 2vw, 2rem);
           border-top: 1px solid rgba(200,169,110,0.15);
         }
+        .footer-seal-item {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 56px;
+        }
         @media (max-width: 767px) {
           .footer-grid {
             grid-template-columns: 1fr;
             gap: 2.5rem;
-          }
-          .footer-seals {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
           }
         }
       `}</style>

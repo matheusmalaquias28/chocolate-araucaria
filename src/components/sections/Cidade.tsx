@@ -12,9 +12,9 @@ const BLUR_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAf
 const LOJAS = [
   {
     id: "araucaria",
-    nome: "Loja Araucária",
-    endereco: "Rua Djalma Forjaz, 93",
-    bairro: "Centro — Campos do Jordão, SP",
+    nome: "LOJA DE FÁBRICA E MUSEU",
+    endereco: "Rua Amadeu Carletti Jr., 255",
+    bairro: "Vila Jaguaribe — Campos do Jordão, SP",
     instagram: "@chocolatearaucaria",
     instagramUrl: "https://instagram.com/chocolatearaucaria",
     maps: "https://share.google/kAwN7khOU5fMXtkFo",
@@ -22,9 +22,9 @@ const LOJAS = [
   },
   {
     id: "portal",
-    nome: "Chocolate Araucária Portal",
-    endereco: "Ao lado do Portal de Campos do Jordão",
-    bairro: "Campos do Jordão, SP",
+    nome: "LOJA DO PORTAL",
+    endereco: "Rua Santa Tereza, 95",
+    bairro: "Vila Isabela - Campos do Jordão, SP",
     instagram: "@chocolatearaucaria",
     instagramUrl: "https://instagram.com/chocolatearaucaria",
     maps: "https://share.google/U3mc2NuIWMGhrLo49",
@@ -32,9 +32,9 @@ const LOJAS = [
   },
   {
     id: "monges",
-    nome: "Araucária Santo Antônio",
-    endereco: "Ministro Nelson Hungri",
-    bairro: "Centro de Santo Antonio do Pinhal",
+    nome: "LOJA DE SANTO A. DO PINHAL",
+    endereco: "Av. Ministro Nelson Hungria, 475",
+    bairro: "Centro - Santo Antonio do Pinhal, SP",
     instagram: "@chocolatearaucaria",
     instagramUrl: "https://instagram.com/chocolatearaucaria",
     maps: "https://share.google/HmNo2U5Ba7lyQBpHG",
