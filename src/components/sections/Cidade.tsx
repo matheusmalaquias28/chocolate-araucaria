@@ -17,7 +17,8 @@ const LOJAS = [
     bairro: "Vila Jaguaribe — Campos do Jordão, SP",
     instagram: "@chocolatearaucaria",
     instagramUrl: "https://instagram.com/chocolatearaucaria",
-    maps: "https://share.google/kAwN7khOU5fMXtkFo",
+    maps: "https://maps.app.goo.gl/o8SYPpEbVoyP6hKZ6",
+    waze: "https://ul.waze.com/ul?place=ChIJiy12SDWIzJQRFH90ynKn5aw&ll=-22.72719440%2C-45.58302980&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
     img: "/images/sobre/img-fachada-chocolate-araucaria (1).jpg",
   },
   {
@@ -27,7 +28,8 @@ const LOJAS = [
     bairro: "Vila Isabela - Campos do Jordão, SP",
     instagram: "@chocolatearaucaria",
     instagramUrl: "https://instagram.com/chocolatearaucaria",
-    maps: "https://share.google/U3mc2NuIWMGhrLo49",
+    maps: "https://maps.app.goo.gl/dScdJuFeEsCBVAvj7",
+    waze: "https://ul.waze.com/ul?venue_id=206046756.2060402028.5110232&overview=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
     img: "/images/chocolate-araucaria-loja-portal.webp",
   },
   {
@@ -37,13 +39,14 @@ const LOJAS = [
     bairro: "Centro - Santo Antonio do Pinhal, SP",
     instagram: "@chocolatearaucaria",
     instagramUrl: "https://instagram.com/chocolatearaucaria",
-    maps: "https://share.google/HmNo2U5Ba7lyQBpHG",
+    maps: "https://maps.app.goo.gl/JhMqSqDYXRppHJpj7",
+    waze: "https://ul.waze.com/ul?place=ChIJRwl0FABhzJQRiFwhHfWmug8&ll=-22.82519490%2C-45.66675420&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
     img: "/images/chocolate-araucaria-santo-antonio.webp",
   },
 ];
 
 function LojaCard({ loja, index }: { loja: typeof LOJAS[0]; index: number }) {
-  const cardRef = useRef<HTMLAnchorElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const imgRef  = useRef<HTMLDivElement>(null);
 
   const handleMouseEnter = () => {
@@ -56,13 +59,21 @@ function LojaCard({ loja, index }: { loja: typeof LOJAS[0]; index: number }) {
     gsap.to(cardRef.current, { y: 0, duration: 0.4, ease: "power3.inOut" });
   };
 
+  const navBtnStyle: React.CSSProperties = {
+    width: 32, height: 32,
+    backgroundColor: "rgba(255,255,255,0.12)",
+    backdropFilter: "blur(8px)",
+    borderRadius: "50%",
+    border: "1px solid rgba(255,255,255,0.25)",
+    display: "flex", alignItems: "center", justifyContent: "center",
+    textDecoration: "none",
+    transition: "background-color 0.2s",
+    flexShrink: 0,
+  };
+
   return (
-    <a
+    <div
       ref={cardRef}
-      href={loja.maps}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Ver ${loja.nome} no Google Maps`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -71,8 +82,6 @@ function LojaCard({ loja, index }: { loja: typeof LOJAS[0]; index: number }) {
         height: "clamp(380px, 50vw, 520px)",
         borderRadius: "6px",
         overflow: "hidden",
-        textDecoration: "none",
-        cursor: "pointer",
         flexShrink: 0,
       }}
     >
@@ -102,22 +111,6 @@ function LojaCard({ loja, index }: { loja: typeof LOJAS[0]; index: number }) {
         zIndex: 1,
       }} />
 
-      {/* Ícone maps — canto superior direito */}
-      <div style={{
-        position: "absolute", top: "1.25rem", right: "1.25rem", zIndex: 2,
-        width: 36, height: 36,
-        backgroundColor: "rgba(200,169,110,0.15)",
-        backdropFilter: "blur(8px)",
-        borderRadius: "50%",
-        border: "1px solid rgba(200,169,110,0.3)",
-        display: "flex", alignItems: "center", justifyContent: "center",
-      }}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C8A96E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-        </svg>
-      </div>
 
       {/* Número decorativo */}
       <span style={{
@@ -159,6 +152,30 @@ function LojaCard({ loja, index }: { loja: typeof LOJAS[0]; index: number }) {
           {loja.endereco}<br />{loja.bairro}
         </p>
 
+        {/* Ícones de navegação — Waze e Google Maps */}
+        <div style={{ display: "flex", gap: "0.5rem", marginBottom: "0.875rem" }}>
+          <a
+            href={loja.waze}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Abrir ${loja.nome} no Waze`}
+            title="Abrir no Waze"
+            style={navBtnStyle}
+          >
+            <img src="/images/waze-icon.svg" alt="Waze" width={20} height={20} style={{ display: "block" }} />
+          </a>
+          <a
+            href={loja.maps}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Abrir ${loja.nome} no Google Maps`}
+            title="Abrir no Google Maps"
+            style={navBtnStyle}
+          >
+            <img src="/images/google-maps-icon.png" alt="Google Maps" width={20} height={20} style={{ display: "block" }} />
+          </a>
+        </div>
+
         {/* Divisor */}
         <div style={{
           height: "1px",
@@ -171,7 +188,6 @@ function LojaCard({ loja, index }: { loja: typeof LOJAS[0]; index: number }) {
           href={loja.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
           style={{
             fontFamily: "var(--font-inter, sans-serif)",
             fontSize: "0.6875rem",
@@ -192,7 +208,7 @@ function LojaCard({ loja, index }: { loja: typeof LOJAS[0]; index: number }) {
           {loja.instagram}
         </a>
       </div>
-    </a>
+    </div>
   );
 }
 
@@ -216,7 +232,7 @@ export function Cidade() {
         }
       );
 
-      gsap.fromTo(cards.querySelectorAll("a"),
+      gsap.fromTo(cards.querySelectorAll(":scope > div"),
         { opacity: 0, y: 50 },
         {
           opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "power3.out",

@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "@/styles/globals.css";
 import { SmoothScrollProvider } from "@/components/animations/SmoothScrollProvider";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 /* ── Fonts ── */
 const inter = Inter({
@@ -155,6 +156,7 @@ export default function RootLayout({
       <body>
         <SmoothScrollProvider>
           <CustomCursor />
+          <WhatsAppButton />
           {children}
         </SmoothScrollProvider>
       </body>
