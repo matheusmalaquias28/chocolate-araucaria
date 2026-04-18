@@ -146,10 +146,13 @@ function ProdutoCard({
   const gridColumn = isLarge ? "span 2" : "span 1";
   const aspectRatio = isLarge ? "16/9" : cat.size === "medium" ? "4/5" : "1/1";
 
-  const onEnter = useCallback(() => {
+  const onEnter = useCallback((opts?: { slow?: boolean }) => {
     if (!overlayRef.current || !textRef.current) return;
-    gsap.to(overlayRef.current, { opacity: 1, duration: 0.4, ease: "power2.out" });
-    gsap.to(textRef.current, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" });
+    const slow = opts?.slow ?? false;
+    const dOverlay = slow ? 0.65 : 0.4;
+    const dText = slow ? 0.7 : 0.45;
+    gsap.to(overlayRef.current, { opacity: 1, duration: dOverlay, ease: "power2.out" });
+    gsap.to(textRef.current, { y: 0, opacity: 1, duration: dText, ease: "power3.out" });
   }, []);
 
   const onLeave = useCallback(() => {
@@ -164,6 +167,9 @@ function ProdutoCard({
 
     const mq = window.matchMedia("(max-width: 768px)");
     let io: IntersectionObserver | null = null;
+    let enterTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const MOBILE_OVERLAY_DELAY_MS = 720;
 
     const handleMouseEnter = () => onEnter();
     const handleMouseLeave = () => onLeave();
@@ -173,18 +179,33 @@ function ProdutoCard({
       card.removeEventListener("mouseleave", handleMouseLeave);
       io?.disconnect();
       io = null;
+      if (enterTimer) {
+        clearTimeout(enterTimer);
+        enterTimer = null;
+      }
 
       if (mq.matches) {
         io = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
-              if (entry.isIntersecting) onEnter();
-              else onLeave();
+              if (entry.isIntersecting) {
+                if (enterTimer) clearTimeout(enterTimer);
+                enterTimer = setTimeout(() => {
+                  enterTimer = null;
+                  onEnter({ slow: true });
+                }, MOBILE_OVERLAY_DELAY_MS);
+              } else {
+                if (enterTimer) {
+                  clearTimeout(enterTimer);
+                  enterTimer = null;
+                }
+                onLeave();
+              }
             });
           },
           {
             root: null,
-            rootMargin: "-42% 0px -42% 0px",
+            rootMargin: "-46% 0px -46% 0px",
             threshold: 0,
           }
         );
@@ -201,6 +222,7 @@ function ProdutoCard({
       mq.removeEventListener("change", apply);
       card.removeEventListener("mouseenter", handleMouseEnter);
       card.removeEventListener("mouseleave", handleMouseLeave);
+      if (enterTimer) clearTimeout(enterTimer);
       io?.disconnect();
     };
   }, [onEnter, onLeave]);

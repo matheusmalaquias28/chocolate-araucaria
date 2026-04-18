@@ -3,7 +3,7 @@
 export function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/551236689588"
+      href="https://wa.me/5511964041801"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Fale conosco pelo WhatsApp"
@@ -12,7 +12,7 @@ export function WhatsAppButton() {
         position: "fixed",
         bottom: "1.75rem",
         right: "1.75rem",
-        zIndex: 400,
+        zIndex: 450,
         width: 56,
         height: 56,
         borderRadius: "50%",

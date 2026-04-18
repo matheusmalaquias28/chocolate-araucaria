@@ -52,7 +52,7 @@ export function Cacau() {
 
     const loop = () => {
       rafId = requestAnimationFrame(loop);
-      smoothFrame += (targetFrame - smoothFrame) * 0.12;
+      smoothFrame += (targetFrame - smoothFrame) * 0.24;
       const idx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(smoothFrame)));
       if (idx !== lastDrawn) { drawFrame(idx); lastDrawn = idx; }
     };
@@ -67,7 +67,7 @@ export function Cacau() {
         trigger: section,
         start: "top top",
         end: "bottom bottom",
-        scrub: 1,
+        scrub: 0.35,
         onUpdate: (self) => {
           const p = self.progress;
           targetFrame = p * (TOTAL_FRAMES - 1);
@@ -85,7 +85,7 @@ export function Cacau() {
         trigger: section,
         start: "top top",
         end: "bottom bottom",
-        scrub: 1,
+        scrub: 0.35,
         onUpdate: (self) => {
           targetFrame = self.progress * (TOTAL_FRAMES - 1);
         },
@@ -102,7 +102,7 @@ export function Cacau() {
     <section
       ref={sectionRef}
       id="cacau"
-      style={{ height: "300vh", backgroundColor: "#ffffff" }}
+      style={{ height: "200vh", backgroundColor: "#ffffff" }}
     >
       {/* ── sticky container ────────────────────────────────────────────────── */}
       <div className="cacau-sticky">
