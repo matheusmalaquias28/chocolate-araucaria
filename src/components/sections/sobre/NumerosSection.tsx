@@ -93,7 +93,7 @@ export function NumerosSection() {
             fontWeight: 300, fontSize: "clamp(2rem, 4vw, 4rem)",
             lineHeight: 1.1, color: "#F5F0E8",
           }}>
-            Mais de 30 anos. Sete estados. Um propósito.
+            Mais de 35 anos. Sete estados. Um propósito.
           </h2>
         </div>
 

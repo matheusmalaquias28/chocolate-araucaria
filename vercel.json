@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/intranet/:path*",
+      "destination": "http://186.202.87.114/intranet/:path*"
+    }
+  ]
+}
