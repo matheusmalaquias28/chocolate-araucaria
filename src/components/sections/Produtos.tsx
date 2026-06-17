@@ -149,8 +149,8 @@ function ProdutoCard({
   const onEnter = useCallback((opts?: { slow?: boolean }) => {
     if (!overlayRef.current || !textRef.current) return;
     const slow = opts?.slow ?? false;
-    const dOverlay = slow ? 2.15 : 0.4;
-    const dText = slow ? 2.2 : 0.45;
+    const dOverlay = slow ? 3 : 0.4;
+    const dText = slow ? 3 : 0.45;
     gsap.to(overlayRef.current, { opacity: 1, duration: dOverlay, ease: "power2.out" });
     gsap.to(textRef.current, { y: 0, opacity: 1, duration: dText, ease: "power3.out" });
   }, []);
