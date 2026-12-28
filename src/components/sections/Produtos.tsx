@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -12,7 +12,7 @@ const CATEGORIAS = [
   { id: 3, nome: "Geléias", descricao: "Variedades especiais", img: "/images/produtos/geleia-dos-monges-araucaria.jpg", size: "medium" },
   { id: 4, nome: "Kits Presente", descricao: "Para quem você ama", img: "/images/produtos/kits.jpg", size: "large" },
   { id: 5, nome: "Ovos de Páscoa", descricao: "Tradição artesanal", img: "/images/produtos/ovo-de-pascoa-araucaria.jpg", size: "medium" },
-  { id: 6, nome: "Sorvetes", descricao: "Sabores Eclusivos", img: "/images/produtos/sorvetes.jpg", size: "large" },
+  { id: 6, nome: "Sorvetes", descricao: "Sabores Exclusivos", img: "/images/produtos/sorvetes.jpg", size: "large" },
 ];
 
 export function Produtos() {
@@ -108,8 +108,8 @@ export function Produtos() {
           gap: "1rem",
         }}
       >
-        {CATEGORIAS.map((cat, i) => (
-          <ProdutoCard key={cat.id} cat={cat} index={i} />
+        {CATEGORIAS.map((cat) => (
+          <ProdutoCard key={cat.id} cat={cat} />
         ))}
       </div>
 
@@ -131,112 +131,19 @@ export function Produtos() {
   );
 }
 
-function ProdutoCard({
-  cat,
-  index,
-}: {
-  cat: (typeof CATEGORIAS)[0];
-  index: number;
-}) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-
+function ProdutoCard({ cat }: { cat: (typeof CATEGORIAS)[0] }) {
   const isLarge = cat.size === "large";
   const gridColumn = isLarge ? "span 2" : "span 1";
   const aspectRatio = isLarge ? "16/9" : cat.size === "medium" ? "4/5" : "1/1";
 
-  const onEnter = useCallback((opts?: { slow?: boolean }) => {
-    if (!overlayRef.current || !textRef.current) return;
-    const slow = opts?.slow ?? false;
-    const dOverlay = slow ? 3 : 0.4;
-    const dText = slow ? 3 : 0.45;
-    gsap.to(overlayRef.current, { opacity: 1, duration: dOverlay, ease: "power2.out" });
-    gsap.to(textRef.current, { y: 0, opacity: 1, duration: dText, ease: "power3.out" });
-  }, []);
-
-  const onLeave = useCallback(() => {
-    if (!overlayRef.current || !textRef.current) return;
-    gsap.to(overlayRef.current, { opacity: 0, duration: 0.35, ease: "power2.in" });
-    gsap.to(textRef.current, { y: 12, opacity: 0, duration: 0.35, ease: "power2.in" });
-  }, []);
-
-  useEffect(() => {
-    const card = cardRef.current;
-    if (!card) return;
-
-    const mq = window.matchMedia("(max-width: 768px)");
-    let io: IntersectionObserver | null = null;
-    let enterTimer: ReturnType<typeof setTimeout> | null = null;
-
-    const MOBILE_OVERLAY_DELAY_MS = 720;
-
-    const handleMouseEnter = () => onEnter();
-    const handleMouseLeave = () => onLeave();
-
-    const apply = () => {
-      card.removeEventListener("mouseenter", handleMouseEnter);
-      card.removeEventListener("mouseleave", handleMouseLeave);
-      io?.disconnect();
-      io = null;
-      if (enterTimer) {
-        clearTimeout(enterTimer);
-        enterTimer = null;
-      }
-
-      if (mq.matches) {
-        io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                if (enterTimer) clearTimeout(enterTimer);
-                enterTimer = setTimeout(() => {
-                  enterTimer = null;
-                  onEnter({ slow: true });
-                }, MOBILE_OVERLAY_DELAY_MS);
-              } else {
-                if (enterTimer) {
-                  clearTimeout(enterTimer);
-                  enterTimer = null;
-                }
-                onLeave();
-              }
-            });
-          },
-          {
-            root: null,
-            rootMargin: "-46% 0px -46% 0px",
-            threshold: 0,
-          }
-        );
-        io.observe(card);
-      } else {
-        card.addEventListener("mouseenter", handleMouseEnter);
-        card.addEventListener("mouseleave", handleMouseLeave);
-      }
-    };
-
-    apply();
-    mq.addEventListener("change", apply);
-    return () => {
-      mq.removeEventListener("change", apply);
-      card.removeEventListener("mouseenter", handleMouseEnter);
-      card.removeEventListener("mouseleave", handleMouseLeave);
-      if (enterTimer) clearTimeout(enterTimer);
-      io?.disconnect();
-    };
-  }, [onEnter, onLeave]);
-
   return (
     <div
-      ref={cardRef}
       className={`produto-card ${isLarge ? "produto-card-large" : "produto-card-medium"}`}
       style={{
         gridColumn,
         aspectRatio,
         position: "relative",
         overflow: "hidden",
-        cursor: "pointer",
         backgroundColor: "#EDE5D6",
         opacity: 0,
       }}
@@ -249,31 +156,22 @@ function ProdutoCard({
           backgroundImage: `url(${cat.img})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          transition: "transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)",
         }}
-        className="card-img"
       />
 
-      {/* Hover overlay */}
+      {/* Degradê fixo na base, para leitura do texto */}
       <div
-        ref={overlayRef}
         style={{
           position: "absolute",
           inset: 0,
-          backgroundColor: "rgba(28, 15, 0, 0.72)",
-          opacity: 0,
+          background:
+            "linear-gradient(to top, rgba(28, 15, 0, 0.78) 0%, rgba(28, 15, 0, 0.6) 26%, rgba(28, 15, 0, 0) 60%)",
           display: "flex",
           alignItems: "flex-end",
           padding: "2rem",
         }}
       >
-        <div
-          ref={textRef}
-          style={{
-            transform: "translateY(12px)",
-            opacity: 0,
-          }}
-        >
+        <div>
           <p
             style={{
               fontFamily: "var(--font-inter, sans-serif)",
