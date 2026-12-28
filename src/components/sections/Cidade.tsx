@@ -41,7 +41,8 @@ const LOJAS = [
     instagramUrl: "https://instagram.com/chocolatearaucaria",
     maps: "https://maps.app.goo.gl/JhMqSqDYXRppHJpj7",
     waze: "https://ul.waze.com/ul?place=ChIJRwl0FABhzJQRiFwhHfWmug8&ll=-22.82519490%2C-45.66675420&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
-    img: "/images/chocolate-araucaria-santo-antonio.webp",
+    img: "/images/chocolate-araucaria-loja-santo-antonio.webp",
+    imgPosition: "center top",
   },
 ];
 
@@ -97,7 +98,7 @@ function LojaCard({ loja, index }: { loja: typeof LOJAS[0]; index: number }) {
           src={loja.img}
           alt={loja.nome}
           fill
-          style={{ objectFit: "cover" }}
+          style={{ objectFit: "cover", objectPosition: loja.imgPosition ?? "center" }}
           placeholder="blur"
           blurDataURL={BLUR_URL}
           sizes="(max-width: 768px) 100vw, 33vw"
